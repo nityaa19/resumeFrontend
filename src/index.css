@@ -1,0 +1,141 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Outfit:wght@400;600;800&display=swap');
+
+@import "tailwindcss";
+
+@theme {
+  --color-primary: #10B981;
+  --color-primary-hover: #059669;
+  --color-bg-light: #f8fafc;
+  --color-text-main: #0f172a;
+  
+  --shadow-glow: 0 0 25px rgba(16, 185, 129, 0.4);
+  --shadow-glow-ai: 0 0 30px rgba(16, 185, 129, 0.6);
+  --shadow-glass: 0 8px 32px 0 rgba(31, 38, 135, 0.07);
+}
+
+@layer utilities {
+  .glass {
+    background: rgba(255, 255, 255, 0.7);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid rgba(255, 255, 255, 0.5);
+    box-shadow: var(--shadow-glass);
+  }
+
+  .text-gradient {
+    background: linear-gradient(135deg, #064e3b, #10B981, #047857);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-size: 200% 200%;
+    animation: gradient-shift 5s ease infinite;
+  }
+  
+  .text-gradient-primary {
+    background: linear-gradient(to right, #059669, #10B981);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  
+  .animate-pulse-glow {
+    animation: pulse-glow 2s infinite alternate;
+  }
+
+  .bg-mesh {
+    background-color: #f8fafc;
+    background-image: 
+      radial-gradient(at 0% 0%, hsla(158, 88%, 88%, 1) 0px, transparent 50%),
+      radial-gradient(at 100% 0%, hsla(210, 100%, 93%, 1) 0px, transparent 50%),
+      radial-gradient(at 100% 100%, hsla(158, 88%, 88%, 1) 0px, transparent 50%),
+      radial-gradient(at 0% 100%, hsla(210, 100%, 93%, 1) 0px, transparent 50%);
+    background-attachment: fixed;
+  }
+}
+
+@keyframes pulse-glow {
+  0% { box-shadow: 0 0 10px rgba(16, 185, 129, 0.4); }
+  100% { box-shadow: 0 0 30px rgba(16, 185, 129, 0.8); }
+}
+
+@keyframes gradient-shift {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+body {
+  font-family: 'Inter', sans-serif;
+  color: var(--color-text-main);
+  -webkit-font-smoothing: antialiased;
+  min-height: 100vh;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: 'Outfit', sans-serif;
+}
+
+/* Resume Preview Paper */
+.resume-paper {
+  background-color: white !important;
+  color: #1a1a1a !important;
+}
+
+.resume-paper h1, .resume-paper h2, .resume-paper h3 {
+  background: none;
+  -webkit-text-fill-color: #1a1a1a;
+  color: #1a1a1a;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #94a3b8;
+}
+
+/* ============================================
+   PRINT / PDF EXPORT STYLES
+   ============================================ */
+
+/* Hide the print-only resume from screen */
+#print-only-resume {
+  display: none;
+}
+
+@media print {
+  /* Hide all screen content */
+  body > * {
+    display: none !important;
+  }
+
+  /* Show only the print resume layer */
+  #print-only-resume {
+    display: block !important;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: auto;
+    margin: 0;
+    padding: 0;
+  }
+
+  /* Force white background on body */
+  body {
+    background: white !important;
+    background-image: none !important;
+  }
+
+  /* Remove page margins */
+  @page {
+    margin: 0;
+    size: A4 portrait;
+  }
+}
